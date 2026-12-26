@@ -202,7 +202,12 @@
     .hbtn{min-height:76px}
     .hbtn.main{min-height:88px}
   }
-  .ecards.one{grid-template-columns:minmax(0,444px);justify-content:center}
+  .ecards.one{grid-template-columns:1fr;gap:20px}
+  .ecards.one article{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding:16px 26px 16px 16px}
+  .ecards.one .ebody{margin-top:0;padding:0}
+  .ecards.one .ebody h3{font-size:22px}
+  .ecards.one .efoot{margin-top:18px}
+  @media (max-width:760px){ .ecards.one article{display:block;padding:14px 14px 22px} .ecards.one .ebody{margin-top:14px;padding:0 6px} .ecards.one .ebody h3{font-size:19px} .ecards.one .efoot{margin-top:12px} }
   @media (max-width:380px){ nav a{padding:8px 4px} .ebtn{padding:0 10px} }
 </style>
 </head>
