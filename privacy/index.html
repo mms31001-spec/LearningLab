@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개인정보 처리방침 · 요람 물리학습실</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="개인정보 처리방침 · 요람 물리학습실">
+<meta property="og:description" content="가상 실험, 물리 학습 게임, 동영상을 한곳에서 만나는 물리 학습 공간">
+<meta property="og:url" content="https://learn.semomul.kr/privacy/">
+<meta property="og:image" content="https://learn.semomul.kr/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --text:#23272b; --muted:#5d6570; --line:rgba(30,40,50,.10);
+    --teal:#1d7a6e; --teal-dark:#17635a;
+    --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.78); --glass-line:rgba(255,255,255,.95);
+    --shadow:0 6px 24px rgba(30,40,50,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#e6e8ea}
+  body{font-family:"IBM Plex Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+       color:var(--text);font-size:16px;font-weight:500;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh}
+  body{display:flex;flex-direction:column}
+  main{flex:1 0 auto}
+  /* 배경: 밝은 그라데이션 */
+  body::before{content:"";position:fixed;inset:-20px;z-index:-2;
+    background:radial-gradient(1200px 700px at 15% 10%,#f7f8f8 0%,transparent 60%),
+               radial-gradient(900px 600px at 85% 85%,#f1f3f4 0%,transparent 60%),
+               linear-gradient(160deg,#eceeef,#dfe2e4);
+    filter:blur(2px)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(244,245,246,.35)}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 24px}
+  .hl{color:var(--teal)}
+
+  /* 유리 카드 */
+  .glass{background:var(--glass);border:1.5px solid var(--glass-line);border-radius:18px;box-shadow:var(--shadow);
+         -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+  /* 상단 메뉴 */
+  header .wrap{display:flex;justify-content:flex-end;align-items:center;padding-top:24px;padding-bottom:8px}
+  nav{display:flex;gap:4px;padding:6px;border-radius:16px}
+  nav a{padding:8px 16px;border-radius:11px;font-size:16px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
+  nav a:hover{color:var(--text);background:rgba(255,255,255,.7)}
+  nav a.active{background:var(--teal-dark);color:#fff}
+
+  /* 페이지 제목 */
+  .ptitle{text-align:center;margin:40px 0 40px}
+  .ptitle h1{font-size:clamp(40px,6vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .ptitle .role{margin-top:10px;font-size:20px;font-weight:500;color:var(--muted)}
+  main.wrap{padding-bottom:80px}
+  main.homepage{padding-bottom:48px}
+  section h2{font-size:18px;font-weight:700;color:var(--teal);margin-bottom:12px}
+
+  /* ===== Home ===== */
+  .homepage{display:flex;align-items:center;padding-bottom:48px}
+  .homepage .name{font-size:clamp(32px,4.6vw,58px);font-weight:700;letter-spacing:-.02em;line-height:1.2;word-break:keep-all}
+  .homepage .sub{margin-top:14px;font-size:clamp(20px,3vw,32px);font-weight:600;color:#3b4148;letter-spacing:-.01em}
+  .hero{width:100%;display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .mascot{width:clamp(200px,24vw,280px);height:auto;flex:none;user-select:none;-webkit-user-drag:none}
+  .home{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 0}
+  .home .inner{width:100%;max-width:1000px;text-align:center}
+  .home .eyebrow{font-size:clamp(20px,3vw,30px);font-weight:500;color:#3b4148}
+  .home .name{font-size:clamp(48px,9vw,84px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:10px}
+  .hbtn{display:flex;align-items:center;justify-content:center;min-height:96px;font-size:clamp(17px,2.2vw,22px);font-weight:700;
+        transition:transform .2s,background .2s,box-shadow .2s}
+  .hbtn:hover{background:var(--glass-strong);transform:translateY(-2px);box-shadow:0 10px 30px rgba(30,40,50,.12)}
+  .hbtn.main{margin-top:40px;min-height:112px}
+  .hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+  .home .contact{justify-content:center;margin-top:40px}
+  .home .reg{margin-top:14px;color:var(--muted);font-size:16px;word-break:keep-all}
+  .nowrap{white-space:nowrap}
+
+  /* 푸터 */
+  .site-foot{border-top:1px solid rgba(30,40,50,.12);background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .site-foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+  .fname{font-weight:700}
+  .fsub{color:#3b4148;font-weight:600}
+  .fcopy{color:var(--muted);margin-top:8px}
+  .fcopy.only{margin-top:0}
+  .site-foot .contact{justify-content:flex-end}
+
+  /* 연락처 줄 */
+  .contact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .contact svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .contact a{transition:color .2s,opacity .2s}
+  .mail{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:500;margin-right:12px;color:var(--text)}
+  .mail svg{color:var(--muted)}
+  .mail:hover span{text-decoration:underline;text-underline-offset:4px}
+  .sns{display:inline-flex;align-items:center;margin-left:-8px}
+  .icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
+  .icon img{display:block;transition:transform .2s}
+  .icon:hover img{transform:scale(1.08)}
+  .icon img.tile{border-radius:6px}
+  .sns .icon.yt{margin-left:14px}
+  .sns .icon.lab{margin-left:19.5px}
+
+  /* ===== About ===== */
+  .acards{display:grid;gap:20px}
+  .acard{padding:28px 32px}
+  .info div{display:grid;grid-template-columns:180px 1fr;padding:12px 0;border-top:1px solid var(--line)}
+  .info div:first-child{border-top:0}
+  .info dt{color:var(--muted);font-variant-numeric:tabular-nums}
+  .pubs{list-style:none}
+  .pubs li{display:grid;grid-template-columns:180px 1fr;padding:14px 0;border-top:1px solid var(--line)}
+  .pubs li:first-child{border-top:0}
+  .pubs .yr{color:var(--muted)}
+  .pubs .yr small{display:block;font-size:16px;color:var(--teal);font-weight:600}
+  .pubs p{line-height:1.7;word-break:keep-all}
+  .pubs i,.pubs .src{color:var(--muted)}
+  .acard.contact{justify-content:center}
+
+  /* ===== Edutech ===== */
+  .ecards{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .ecards article{padding:14px 14px 22px}
+  .ethumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#dfe3e6}
+  .ethumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .zoom{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+  .ethumb .zoom:hover img{transform:scale(1.03)}
+  .efoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:12px}
+  .ebtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-left:auto}
+  button.ebtn{font-family:inherit;cursor:pointer}
+  .ebtn{display:inline-flex;white-space:nowrap;line-height:1.2;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;
+        background:rgba(255,255,255,.88);color:var(--text);font-size:16px;font-weight:700;border:1.5px solid #fff;
+        box-shadow:0 4px 14px rgba(0,0,0,.12);transition:background .2s,color .2s}
+  .ebtn.run{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+  .ebtn:hover{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+  .ebtn.run:hover{background:#0f4f48;border-color:#0f4f48}
+  .ebody{margin-top:14px;padding:0 6px}
+  .ebody h3{font-size:19px;font-weight:700}
+  .ebody h3 a:hover{color:var(--teal)}
+  .ebody .desc{color:#3f464d;margin-top:6px;word-break:keep-all}
+  .ebody .meta{color:var(--teal);font-weight:600}
+
+  /* ===== Research ===== */
+  .rlist{display:grid;gap:16px}
+  .ritem{display:grid;grid-template-columns:136px 1fr auto;gap:24px;align-items:center;padding:16px 20px 16px 16px}
+  .rthumb{display:block;width:100%;padding:0;border:1px solid var(--line);aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#fff;cursor:zoom-in}
+  .rthumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .3s}
+  .rthumb:hover img{transform:scale(1.05)}
+  .rlist .t{font-weight:600;word-break:keep-all}
+  .rlist p{color:var(--muted);margin-top:4px}
+  .rbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;white-space:nowrap;
+        background:var(--teal-dark);color:#fff;font-weight:700;transition:background .2s,transform .2s}
+  .rbtn:hover{background:#0f4f48;transform:translateY(-1px)}
+
+  /* 사진 확대 창 */
+  .lb{position:fixed;inset:0;z-index:60;background:rgba(15,18,20,.85);display:none;align-items:center;justify-content:center;padding:56px 16px 24px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:min(1400px,100%);max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+  .lb .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer;opacity:.85}
+  .lb .x:hover{opacity:1}
+
+  /* ===== Videos ===== */
+  .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .vcard{display:block;padding:10px 10px 14px;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s,transform .2s}
+  .vcard:hover{background:var(--glass-strong);transform:translateY(-2px)}
+  .vthumb{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#dfe3e6}
+  .vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .vplay{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;
+         background:rgba(255,255,255,.85);display:grid;place-items:center;box-shadow:var(--shadow);transition:transform .2s}
+  .vplay::before{content:"";margin-left:4px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent var(--teal-dark)}
+  .vcard:hover .vplay{transform:scale(1.08)}
+  .vcard:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+  .vtitle{margin-top:10px;padding:0 4px;font-weight:600;line-height:1.5;word-break:keep-all;
+          display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .vdate{color:var(--muted);padding:0 4px}
+  .vstate{padding:32px;text-align:center;color:var(--muted)}
+  .vstate a{color:var(--teal);font-weight:600}
+  .vmore{text-align:center;margin-top:32px}
+  .vmore a{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;font-weight:700;transition:background .2s}
+  .vmore a:hover{background:var(--glass-strong)}
+  .vmodal{position:fixed;inset:0;z-index:50;background:rgba(15,18,20,.82);display:none;align-items:center;justify-content:center;padding:56px 16px 24px}
+  .vmodal.open{display:flex}
+  .vframe{height:min(82vh,760px);aspect-ratio:9/16;max-width:100%;border-radius:14px;overflow:hidden;background:#000}
+  .vframe iframe{width:100%;height:100%;border:0;display:block}
+  .vclose{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer;opacity:.85}
+  .vclose:hover{opacity:1}
+
+  @media (max-width:760px){
+    .hero{flex-direction:column-reverse;align-items:flex-start;gap:8px}
+    .site-foot .contact{justify-content:flex-start}
+    .homepage{align-items:flex-start}
+    .homepage .hero{margin-top:14vh}
+    .mascot{width:180px;margin-left:-10px}
+    .hgrid{grid-template-columns:repeat(2,1fr)}
+    .ecards{grid-template-columns:1fr}
+    .vgrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    header .wrap{justify-content:center;padding-top:16px}
+    nav{gap:0;padding:4px}
+    nav a{padding:8px 6px}
+    .ptitle{margin:28px 0 28px}
+    .acard{padding:22px 20px}
+    .info div,.pubs li{grid-template-columns:1fr;gap:2px}
+    .ritem{grid-template-columns:88px 1fr;gap:14px;padding:12px;align-items:start}
+    .rthumb{grid-row:span 2;height:auto;align-self:start}
+    .rbtn{grid-column:2;justify-self:start}
+    .ebtn{padding:0 12px}
+    .ebtns{gap:6px}
+    .hbtn{min-height:76px}
+    .hbtn.main{min-height:88px}
+  }
+  .ecards.one{grid-template-columns:1fr;gap:20px}
+  .ecards.one article{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding:16px 26px 16px 16px}
+  .ecards.one .ebody{margin-top:0;padding:0}
+  .ecards.one .ebody h3{font-size:22px}
+  .ecards.one .efoot{margin-top:18px}
+  @media (max-width:760px){ .ecards.one article{display:block;padding:14px 14px 22px} .ecards.one .ebody{margin-top:14px;padding:0 6px} .ecards.one .ebody h3{font-size:19px} .ecards.one .efoot{margin-top:12px} }
+  @media (max-width:380px){ nav a{padding:8px 4px} .ebtn{padding:0 10px} }
+  header{position:sticky;top:0;z-index:50;background:rgba(248,249,250,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(30,40,50,.08)}
+  header .wrap{justify-content:space-between;padding-top:0;padding-bottom:0;height:64px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--text);white-space:nowrap;min-height:44px}
+  .logo img{height:34px;width:auto;display:block;transition:transform .25s}
+  .logo:hover img{transform:rotate(-8deg)}
+  header nav{display:flex;gap:4px;background:none;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  header nav a{position:relative;padding:10px 14px;border-radius:10px;font-size:16px;font-weight:600;color:var(--muted);background:none}
+  header nav a:hover{color:var(--text);background:rgba(30,40,50,.05)}
+  header nav a.active{color:var(--teal-dark);background:none}
+  header nav a.active::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--teal-dark)}
+  .ptitle{margin-top:56px}
+  @media (max-width:760px){ .logo .lname{display:none} }
+  @media (max-width:560px){ header .wrap{justify-content:space-between;height:58px} .logo img{height:30px} header nav{gap:0} header nav a{padding:10px 7px} header nav a.active::after{left:7px;right:7px} .ptitle{margin-top:36px} }
+  @media (max-width:380px){ header nav a{padding:10px 5px} header nav a.active::after{left:5px;right:5px} }
+  /* wide layout */
+  header .wrap,.site-foot .wrap{max-width:none;padding-left:40px;padding-right:40px}
+  main.wrap{max-width:1248px}
+  .vgrid{grid-template-columns:repeat(5,1fr)}
+  @media (max-width:1100px){ .vgrid{grid-template-columns:repeat(4,1fr)} }
+  @media (max-width:900px){ header .wrap,.site-foot .wrap{padding-left:24px;padding-right:24px} }
+  @media (max-width:560px){ header .wrap,.site-foot .wrap{padding-left:16px;padding-right:16px} .vgrid{grid-template-columns:repeat(2,1fr)} }
+  /* larger header text */
+  header .wrap{height:72px}
+  .logo{font-size:20px;gap:12px}
+  .logo img{height:40px}
+  header nav a{font-size:18px;padding:10px 16px}
+  header nav a.active::after{left:16px;right:16px}
+  @media (max-width:760px){ header nav a{font-size:17px;padding:10px 10px} header nav a.active::after{left:10px;right:10px} }
+  @media (max-width:560px){ header .wrap{height:60px} .logo img{height:32px} header nav a{font-size:16px;padding:10px 7px} header nav a.active::after{left:7px;right:7px} }
+  @media (max-width:380px){ header nav a{padding:10px 5px} header nav a.active::after{left:5px;right:5px} }
+
+  /* 개인정보 처리방침 */
+  .policy{max-width:880px;margin:0 auto;padding:36px 40px;word-break:keep-all;overflow-wrap:anywhere}
+  .policy h2{font-size:19px;color:var(--teal-dark);margin:36px 0 10px}
+  .policy p{margin:10px 0}
+  .policy ul{margin:8px 0 8px 22px}
+  .policy li{margin:4px 0}
+  .policy .sub{color:var(--muted);margin:0 0 18px}
+  .policy .sum{padding:18px 22px;margin:0 0 22px}
+  .policy .tw{overflow-x:auto;margin:12px 0}
+  .policy table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+  .policy th,.policy td{border:1px solid rgba(30,40,50,.18);padding:8px 12px;text-align:left;vertical-align:top}
+  .policy th{background:rgba(29,122,110,.10);color:var(--teal-dark);font-weight:700;white-space:nowrap}
+  .policy td:first-child{min-width:112px}
+  .policy a{color:var(--teal-dark);text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:560px){ .policy{padding:22px 18px} .policy table{min-width:520px} .policy h2{font-size:18px} }
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="../" aria-label="요람 물리학습실 홈"><img src="../assets/img/ce92e6f896df.png" alt=""><span class="lname"><span class="hl">요람</span> 물리학습실</span></a>
+  <nav>
+    <a href="../lab/">가상 실험</a>
+    <a href="../games/">물리 학습 게임</a>
+    <a href="../videos/">동영상</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="privacy">
+    <div class="ptitle"><h1><span class="hl">개</span>인정보 처리방침</h1></div>
+    <article class="policy glass">
+<p class="sub">요람 물리학습실 · 시행일 2027년 1월 1일</p>
+<div class="sum glass"><b>요약</b><ul><li>회원가입과 로그인 없이 쓰는 무료 웹사이트입니다. 이름, 이메일, 전화번호, 학교, 학번을 입력받지 않습니다.</li><li>개인정보를 수집하지 않습니다.</li><li>그 밖에는 개인을 알아볼 수 없는 누적 방문 수와, 이용자 기기 안에만 저장되는 실행 정보만 다룹니다.</li><li>개인정보를 제3자에게 제공하지 않습니다.</li></ul></div>
+<p>한재상(이하 '운영자')은 「개인정보 보호법」 제30조에 따라 이용자의 개인정보를 보호하고 관련 고충을 신속하게 처리하기 위하여 다음과 같이 개인정보 처리방침을 둡니다.</p>
+<h2>제1조 (적용 범위)</h2><p>이 처리방침은 요람 물리학습실(https://learn.semomul.kr)과 여기에서 연결되는 다음 물리 학습 게임에 적용합니다.</p><div class="tw"><table><thead><tr><th>이름</th><th>주소</th></tr></thead><tbody><tr><td>요람 물리학습실</td><td>https://learn.semomul.kr</td></tr><tr><td>물리학 - 폐쇄된 실험실 탈출의 열쇠</td><td>https://escape.semomul.kr</td></tr><tr><td>소음 상쇄 리듬 게임 꿀잠비트</td><td>https://beat.semomul.kr</td></tr><tr><td>요람이의 자석지뢰찾기</td><td>https://magnet.semomul.kr</td></tr></tbody></table></div><p>「세상의 모든 물리학 실험」(세모물)은 별도의 서비스이며, <a href="https://www.semomul.kr/privacy.html">세모물 개인정보 처리방침</a>을 따릅니다. 학습실에서 연결되는 유튜브, 인스타그램 등 외부 사이트에는 각 사이트의 처리방침이 적용됩니다.</p>
+<h2>제2조 (개인정보의 처리 목적)</h2><p>운영자는 다음 목적으로만 정보를 다루며, 다른 목적으로 이용하지 않습니다.</p><ul><li>누적 방문 수: 이용 규모를 파악하고 게임 첫 화면에 표시하기 위해</li><li>기기 안 저장 정보: 방문 수를 중복해서 세지 않고, 게임을 이어서 하기 위해</li></ul>
+<h2>제3조 (처리하는 개인정보의 항목)</h2><p>① 운영자는 개인정보를 수집하지 않습니다. 회원가입과 로그인 기능이 없고, 이름, 이메일, 전화번호, 학교, 학번 등을 입력받지 않습니다.</p><p>② 서비스를 운영하면서 다음 정보를 다룹니다. 이 정보로는 특정 개인을 알아볼 수 없습니다.</p><div class="tw"><table><thead><tr><th>정보</th><th>해당 서비스</th><th>저장 위치</th><th>내용</th></tr></thead><tbody><tr><td>누적 방문 수</td><td>실험실 탈출, 꿀잠비트, 자석지뢰찾기</td><td>Google Firebase 실시간 데이터베이스</td><td>게임마다 숫자 1개. 브라우저 탭마다 한 번 1을 더하며, 누가 방문했는지는 기록하지 않습니다.</td></tr><tr><td>방문 표시</td><td>실험실 탈출, 꿀잠비트, 자석지뢰찾기</td><td>이용자 기기(sessionStorage)</td><td>같은 탭에서 방문 수를 다시 세지 않기 위한 표시</td></tr><tr><td>게임 진행 상황</td><td>실험실 탈출</td><td>이용자 기기(localStorage)</td><td>푼 단계, 시작·종료 시각, 소리 켜기·끄기 설정</td></tr></tbody></table></div><p>③ 웹사이트에 접속하면 제8조의 외부 서비스 서버에 IP 주소, 브라우저 종류, 접속 시각 같은 일반적인 접속 기록이 해당 사업자의 정책에 따라 남을 수 있습니다. 운영자는 이 기록을 따로 받거나 보관하지 않습니다.</p>
+<h2>제4조 (개인정보의 처리 및 보유 기간)</h2><p>운영자는 개인정보를 수집하지 않으므로 보유하는 개인정보가 없습니다. 제3조 ②의 정보는 다음과 같이 보관됩니다.</p><ul><li>누적 방문 수: 서비스를 운영하는 동안(숫자만 보관)</li><li>방문 표시: 탭을 닫을 때까지</li><li>게임 진행 상황: 이용자가 브라우저에서 지울 때까지</li></ul>
+<h2>제5조 (만 14세 미만 아동의 개인정보 처리)</h2><p>초·중·고 학생이 수업에서 쓸 수 있으나, 회원가입과 로그인이 없고 아동을 포함한 이용자의 개인정보를 수집하지 않습니다. 따라서 법정대리인의 동의를 받는 절차가 필요하지 않습니다. 앞으로 개인정보를 수집하는 기능을 추가할 경우, 만 14세 미만 아동의 개인정보는 「개인정보 보호법」 제22조의2에 따라 법정대리인의 동의를 받은 뒤 처리하겠습니다.</p>
+<h2>제6조 (개인정보의 파기 절차 및 방법)</h2><p>운영자는 파기할 개인정보를 보유하지 않습니다. 이용자 기기에 저장된 정보는 브라우저 설정의 사이트 데이터 삭제로 언제든 지울 수 있습니다.</p>
+<h2>제7조 (개인정보의 제3자 제공)</h2><p>운영자는 개인정보를 수집하지 않으며, 제3자에게 제공하지 않습니다.</p>
+<h2>제8조 (개인정보 처리의 위탁 및 외부 서비스 이용)</h2><p>서비스를 운영하기 위해 다음 외부 서비스를 이용합니다. 운영자는 개인정보 처리 업무를 위탁하지 않으며, 접속할 때 제3조 ③의 접속 기록이 각 사업자에게 전달될 수 있습니다.</p><div class="tw"><table><thead><tr><th>사업자</th><th>서비스</th><th>용도</th></tr></thead><tbody><tr><td>GitHub, Inc.</td><td>GitHub Pages</td><td>웹사이트 게시(호스팅)</td></tr><tr><td>Google LLC</td><td>Firebase 실시간 데이터베이스</td><td>누적 방문 수 저장(꿀잠비트, 자석지뢰찾기, 실험실 탈출)</td></tr><tr><td>Google LLC</td><td>Google Fonts</td><td>화면 글꼴 제공(꿀잠비트 제외)</td></tr><tr><td>Google LLC</td><td>YouTube</td><td>동영상 메뉴의 미리보기 그림과 영상 재생</td></tr></tbody></table></div>
+<h2>제9조 (개인정보의 국외 이전)</h2><p>운영자는 개인정보를 국외로 이전하지 않습니다. 개인을 알아볼 수 없는 누적 방문 수는 Google Firebase 싱가포르 지역 서버에 저장됩니다. 제8조의 서비스는 해외 사업자가 운영하므로 접속 기록이 국외 서버에서 처리될 수 있습니다.</p>
+<h2>제10조 (개인정보의 안전성 확보 조치)</h2><ul><li>개인정보를 수집하거나 저장하지 않는 구조로 만들었습니다.</li><li>모든 통신은 암호화 연결(HTTPS)로 이루어집니다.</li><li>방문 수 저장소에는 게임마다 숫자 1개만 저장합니다.</li><li>운영 계정은 2단계 인증으로 보호합니다.</li></ul>
+<h2>제11조 (자동 수집 장치의 설치·운영 및 거부)</h2><p>① 운영자는 쿠키를 직접 설치하지 않습니다. 제3조 ②와 같이 이용자 기기의 브라우저 저장소에 실행에 필요한 정보만 저장하며, 이 정보는 운영자에게 전송되지 않습니다.</p><p>② 동영상 메뉴에서 영상을 재생하면 YouTube가 자체 정책에 따라 쿠키 등을 사용할 수 있습니다.</p><p>③ 이용자는 브라우저 설정에서 사이트 데이터를 지우거나 저장을 막을 수 있습니다. 이 경우 실험실 탈출의 이어 하기 등 일부 편의 기능을 쓸 수 없습니다.</p>
+<h2>제12조 (정보주체의 권리·의무 및 행사 방법)</h2><p>① 이용자와 법정대리인은 언제든지 개인정보의 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다. 제13조의 연락처로 이메일을 보내 주시면 지체 없이 조치하고 결과를 알려 드리겠습니다. 운영자는 개인정보를 보유하지 않지만, 관련 문의에도 같은 방법으로 답변하겠습니다.</p><p>② 이용자 기기에 저장된 정보는 이용자가 브라우저 설정에서 직접 확인하고 지울 수 있습니다.</p>
+<h2>제13조 (개인정보 보호책임자)</h2><div class="tw"><table><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>성명</td><td>한재상</td></tr><tr><td>소속·직위</td><td>경상남도교육청 과학교육원 · 교사</td></tr><tr><td>연락처</td><td><a href="mailto:hjs31001@korea.kr">hjs31001@korea.kr</a></td></tr></tbody></table></div>
+<h2>제14조 (권익침해 구제 방법)</h2><p>개인정보 침해에 대한 신고나 상담이 필요하면 아래 기관에 문의할 수 있습니다.</p><ul><li>개인정보분쟁조정위원회: (국번 없이) 1833-6972 (www.kopico.go.kr)</li><li>개인정보침해신고센터: (국번 없이) 118 (privacy.kisa.or.kr)</li><li>대검찰청: (국번 없이) 1301 (www.spo.go.kr)</li><li>경찰청: (국번 없이) 182 (ecrm.police.go.kr)</li></ul>
+<h2>제15조 (개인정보 처리방침의 변경)</h2><p>이 개인정보 처리방침은 2027년 1월 1일부터 적용됩니다. 내용이 바뀌면 시행 7일 전부터 이 페이지에서 알립니다.</p>
+    </article>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="fbrand">
+      <div class="fname"><span class="hl">요람</span> 물리학습실</div>
+      <div class="fsub"><span class="hl">Yoram</span> Physics Learning Lab</div>
+      <div class="fcopy">© 2026 한재상. All rights reserved.</div>
+      <div class="fcopy"><a href="/privacy/">개인정보 처리방침</a></div>
+    </div>
+    <div class="contact">
+        <a class="mail" href="mailto:hjs31001@korea.kr">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          <span>hjs31001@korea.kr</span>
+        </a>
+        <span class="sns">
+        <a class="icon" href="https://www.instagram.com/semo_mul/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+          <img loading="lazy" src="../assets/img/cd81af2cb781.png" alt="" width="28" height="28">
+        </a>
+        <a class="icon yt" href="https://www.youtube.com/@semo_mul" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+          <img loading="lazy" src="../assets/img/c5f0001a8116.png" alt="" width="40" height="28">
+        </a>
+        <a class="icon lab" href="https://hjs.semomul.kr/" target="_blank" rel="noopener" aria-label="한재상 물리교육연구실" title="한재상 물리교육연구실">
+          <img loading="lazy" src="../assets/img/e6ce43727db9.png" alt="" width="30" height="30" style="border-radius:7px">
+        </a>
+        </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
